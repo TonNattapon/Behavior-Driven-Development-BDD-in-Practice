@@ -1,0 +1,43 @@
+USING RUNNER: behave.runner:Runner
+Feature: Checkout Information Validation # features/checkout.feature:1
+  As a user interacting with the checkout form
+  I want to be notified if I miss required fields
+  So that I can ensure my delivery information is correct
+  Feature: Checkout Information Validation  # features/checkout.feature:1
+
+  Scenario: User fills all information correctly                     # features/checkout.feature:11
+    Given the user is logged in and on the checkout information page # features/steps/checkout_steps.py:12
+    When the user enters "John" as first name                        # features/steps/checkout_steps.py:34
+    And the user enters "Doe" as last name                           # features/steps/checkout_steps.py:38
+    And the user enters "12345" as postal code                       # features/steps/checkout_steps.py:42
+    And the user clicks continue                                     # features/steps/checkout_steps.py:46
+    Then the user should be redirected to the overview page          # features/steps/checkout_steps.py:50
+
+  Scenario: User fills information with special characters           # features/checkout.feature:19
+    Given the user is logged in and on the checkout information page # features/steps/checkout_steps.py:12
+    When the user enters "J@ne" as first name                        # features/steps/checkout_steps.py:34
+    And the user enters "D-oe" as last name                          # features/steps/checkout_steps.py:38
+    And the user enters "99999" as postal code                       # features/steps/checkout_steps.py:42
+    And the user clicks continue                                     # features/steps/checkout_steps.py:46
+    Then the user should be redirected to the overview page          # features/steps/checkout_steps.py:50
+
+  Scenario: User leaves first name empty                                      # features/checkout.feature:27
+    Given the user is logged in and on the checkout information page          # features/steps/checkout_steps.py:12
+    When the user enters "" as first name                                     # features/steps/checkout_steps.py:34
+    And the user enters "Doe" as last name                                    # features/steps/checkout_steps.py:38
+    And the user enters "12345" as postal code                                # features/steps/checkout_steps.py:42
+    And the user clicks continue                                              # features/steps/checkout_steps.py:46
+    Then an error message "Error: First Name is required" should be displayed # features/steps/checkout_steps.py:54
+
+  Scenario: User leaves postal code empty                                      # features/checkout.feature:35
+    Given the user is logged in and on the checkout information page           # features/steps/checkout_steps.py:12
+    When the user enters "John" as first name                                  # features/steps/checkout_steps.py:34
+    And the user enters "Doe" as last name                                     # features/steps/checkout_steps.py:38
+    And the user enters "" as postal code                                      # features/steps/checkout_steps.py:42
+    And the user clicks continue                                               # features/steps/checkout_steps.py:46
+    Then an error message "Error: Postal Code is required" should be displayed # features/steps/checkout_steps.py:54
+
+1 feature passed, 0 failed, 0 skipped
+4 scenarios passed, 0 failed, 0 skipped
+24 steps passed, 0 failed, 0 skipped
+Took 0min 25.979s
